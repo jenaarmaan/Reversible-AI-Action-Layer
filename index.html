@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reversible AI Action Layer | Day 08</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i data-lucide="shield-check"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Action<span class="accent">Guard</span></h1>
+                    <p>Reversible AI Action Layer</p>
+                </div>
+            </div>
+            <div class="system-stats">
+                <div class="stat-item">
+                    <span class="stat-label">System Integrity</span>
+                    <span class="stat-value" id="system-integrity">100%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Pending Rollbacks</span>
+                    <span class="stat-value" id="pending-rollbacks">0</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="content-grid">
+            <!-- Sidebar / Control Panel -->
+            <aside class="control-panel">
+                <section class="action-section">
+                    <h3>Execute Autonomous Actions</h3>
+                    <p class="section-desc">Simulate AI agents performing complex tasks with potential risks.</p>
+                    
+                    <div class="action-buttons">
+                        <button class="action-btn" data-action="delete_file">
+                            <i data-lucide="file-minus"></i>
+                            <span>Delete Temp Files</span>
+                        </button>
+                        <button class="action-btn" data-action="send_email">
+                            <i data-lucide="mail"></i>
+                            <span>Send Campaign Email</span>
+                        </button>
+                        <button class="action-btn" data-action="update_db">
+                            <i data-lucide="database"></i>
+                            <span>Update Database Schema</span>
+                        </button>
+                        <button class="action-btn" data-action="deploy_code">
+                            <i data-lucide="rocket"></i>
+                            <span>Deploy to Production</span>
+                        </button>
+                        <button class="action-btn danger" data-action="wipe_all">
+                            <i data-lucide="trash-2"></i>
+                            <span>Hard Reset Environment</span>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="metrics-section">
+                    <h3>Safety Overview</h3>
+                    <div class="safety-score-card">
+                        <div class="score-circle">
+                            <svg viewBox="0 0 36 36" class="circular-chart">
+                                <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                <path class="circle" id="avg-reversibility-path" stroke-dasharray="85, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                <text x="18" y="20.35" class="percentage" id="avg-reversibility-text">85%</text>
+                            </svg>
+                        </div>
+                        <p>Avg. Reversibility Score</p>
+                    </div>
+                </section>
+            </aside>
+
+            <!-- Main Timeline / Log -->
+            <section class="timeline-container">
+                <div class="timeline-header">
+                    <h2>Action Timeline</h2>
+                    <div class="timeline-filters">
+                        <span class="filter active">All Actions</span>
+                        <span class="filter">Reversible</span>
+                        <span class="filter">Irreversible</span>
+                    </div>
+                </div>
+
+                <div class="action-log" id="action-log">
+                    <!-- Actions will be injected here -->
+                    <div class="empty-state">
+                        <i data-lucide="activity"></i>
+                        <p>No actions executed yet. Trigger an action from the control panel.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notification Overlay -->
+    <div id="toast-container"></div>
+
+    <script src="index.js"></script>
+</body>
+</html>
